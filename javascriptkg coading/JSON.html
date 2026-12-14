@@ -1,0 +1,86 @@
+<html>
+    <title>JSON exercise</title>
+
+    <style>
+        body{
+            text-align: center;
+        }
+
+        #click{
+            height: 50px;
+            width: 50px;
+            font-size: 25px; ;
+            
+        }
+
+        .js-odd{
+            background-color: aqua;
+        }
+
+        .js-even{
+            background-color: brown;
+        }
+
+
+    </style>
+    <body>
+        <h3 id="greeting"></h3>
+
+        <button id="click" onclick="buttonPressed()"></button>
+
+
+        <script>
+            let noOfTimesClicked = localStorage.getItem('noOfTimeClicked') || 0;
+            function buttonPressed(){
+                // localStorage.setItem('click', JSON.stringify(noOfTimesClicked));
+                
+                noOfTimesClicked++;
+                localStorage.setItem('noOfTimeClicked', noOfTimesClicked);
+                update();
+            }
+
+
+            function update(){
+                let button = document.querySelector('#click');
+                if(noOfTimesClicked %2 === 0){
+                    button.classList.remove('js-odd');
+                    button.classList.add('js-even');    
+                }
+                else{
+                    button.classList.remove('js-even');
+                    button.classList.add('js-odd'); 
+
+                }
+                button.innerText = noOfTimesClicked;
+            }
+            update();
+
+
+
+
+
+
+
+
+            function doGreeting(personName ='Dear'){
+            let myDate = new Date();
+            let hours = myDate.getHours(); 
+            
+            if(hours<12 && hours>5){
+                document.querySelector('#greeting').innerText = `Good Morning ${personName}`;
+                // console.log(`Good Morning Himanshu`);
+
+            }
+            else if(hours>12 && hours<18){
+                document.querySelector('#greeting').innerText = `Good Afternoon ${personName}`;
+                
+            }
+            else{
+                document.querySelector('#greeting').innerText = `Good Night ${personName}`;
+            }
+            
+        }
+        doGreeting('Him');
+        </script>
+    </body>
+</html>

@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <title>Mynta Bag exercise</title>
+    </head>
+    <style>
+        .myntra{
+            border-radius: 6px;
+        }
+        #Add{
+            height: 40px;
+            width: 100px;
+            background-color: lightgreen;
+        }
+        #move{
+            background-color: grey;
+            height: 44px;
+            width: 141px;
+        }
+        #sale{
+            background-color: lightgreen;
+            height: 44px;
+            width: 141px;
+        }
+    </style>
+    <body>
+        <button  id= "Add" class="myntra" onclick = "cartquantity++">Add to bag</button>
+        <button onclick = "cartquantity--" id = "Move" class="myntra">Move to Wishlist</button>
+        <button onclick = "cartquantity+2" id = "sale" class="myntra">Add 1+1 sale item</button>
+        
+    
+    <h1 id="cartSummary"></h1>
+
+    <script>
+        let cartquantity = 5;
+        document.querySelector('#cartSummary').innerText = 'Your bag has ' + cartquantity+ ' items';
+        
+    </script>
+    </body>
+</html>

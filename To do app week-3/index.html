@@ -1,0 +1,77 @@
+<html>
+    <head>
+    <title>
+        To do list
+    </title>
+    </head>
+   
+    <body>
+        <h1>To Do list</h1>
+        <input type =  "text" placeholder = "Add to do">
+        <button onclick = "addTodo()">Add Todo</button>
+        
+        
+    </body>
+    <script>
+        let ctr = 1;
+        function deleteTodo(index){
+            const element = document.getElementById(index);
+            element.parentNode.removeChild(element);
+
+        }
+
+        function addTodo(){
+            const inputEl = document.querySelector("input");
+            const value = inputEl.value;
+
+            const newDivEl = document.createElement("div");
+            newDivEl.setAttribute("id",ctr);
+            
+            newDivEl.innerHTML = "<div>" +value+ '</div><button onclick = "deleteTodo(' +ctr+ ')">delete"</button>';
+            
+            document.querySelector("body").appendChild(newDivEl)
+            ctr = ctr+1;
+            
+        }
+    </script>
+
+
+</html>
+
+
+
+
+
+
+
+
+
+<!-- approach 2 -->
+ <html>
+    <title>to do</title>
+    <body>
+        <h1>To Do List</h1>
+        <input type="text" placeholder="Enter your to-do here.">
+        <button onclick = "addTodo()">Add your To-do</button>
+    
+    <script>
+        function addTodo(){
+            const value = document.querySelector("input").value;
+            
+            const spanEl = document.createElement("span");
+            const buttonEl = document.createElement("button");
+            spanEl.innerHTML=value;
+            buttonEl.innerHTML = "Delete";   
+
+            const divEl = document.createElement("div");
+
+            divEl.appendChild(spanEl);
+            divEl.appendChild(buttonEl);
+
+
+            document.querySelector("body").appendChild(divEl);
+        }
+    </script>
+    </body>
+    
+ </html>      

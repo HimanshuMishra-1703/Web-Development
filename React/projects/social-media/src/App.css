@@ -1,0 +1,11 @@
+.app-container{
+    display: flex;
+  
+}
+.content{
+  width: 100%;
+}
+
+.Sidebar{
+  min-height: 632px;
+}
